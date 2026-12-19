@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Spotlight 2 • Module 2 • Now I Know! (Стр. 60–61) — 10 Игр</title>
+<style>
+  :root {
+    --primary: #FF595E;
+    --secondary: #FFCA3A;
+    --green: #8AC926;
+    --blue: #1982C4;
+    --purple: #6A4C93;
+    --dark: #2B2D42;
+  }
+  * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Trebuchet MS', sans-serif; }
+  body {
+    margin: 0;
+    background: linear-gradient(135deg, #FF9A9E 0%, #FECFEF 25%, #A1C4FD 65%, #C2E9FB 100%);
+    min-height: 100vh;
+    color: var(--dark);
+    padding-bottom: 40px;
+  }
+  header {
+    background: linear-gradient(90deg, #FF595E, #FF924C, #FFCA3A, #8AC926, #1982C4, #6A4C93);
+    padding: 14px 16px;
+    color: #fff;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.18);
+  }
+  .header-inner {
+    max-width: 1050px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .brand h1 {
+    margin: 0;
+    font-size: 1.3rem;
+    text-shadow: 1px 2px 0 rgba(0,0,0,0.25);
+  }
+  .brand p { margin: 2px 0 0; font-size: 0.85rem; opacity: 0.95; }
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .star-pill {
+    background: #FFF;
+    color: #D97706;
+    font-weight: 900;
+    font-size: 1.05rem;
+    padding: 7px 14px;
+    border-radius: 999px;
+    box-shadow: 0 3px 0 #F59E0B;
+  }
+  .btn {
+    border: none;
+    border-radius: 14px;
+    padding: 8px 13px;
+    font-size: 0.9rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .btn:active { transform: translateY(2px); }
+  .btn-music { background: #6A4C93; color: #fff; box-shadow: 0 3px 0 #483068; }
+  .btn-cheat { background: #1982C4; color: #fff; box-shadow: 0 3px 0 #0F5887; }
+  .btn-cert { background: #8AC926; color: #1E3A08; box-shadow: 0 3px 0 #5C8D12; }
+  .btn-home { background: #FFCA3A; color: #5C3D00; box-shadow: 0 3px 0 #D99B00; }
+  .btn-primary { background: #FF595E; color: #fff; box-shadow: 0 4px 0 #C42B30; font-size: 1rem; padding: 10px 18px; }
+
+  .container {
+    max-width: 1050px;
+    margin: 18px auto;
+    padding: 0 14px;
+  }
+  .progress-bar-wrap {
+    background: rgba(255,255,255,0.92);
+    border-radius: 18px;
+    padding: 12px 16px;
+    margin-bottom: 18px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .progress-track {
+    flex: 1;
+    min-width: 180px;
+    height: 20px;
+    background: #E2E8F0;
+    border-radius: 999px;
+    overflow: hidden;
+    border: 2px solid #CBD5E1;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #FFCA3A, #8AC926, #1982C4);
+    transition: width 0.35s ease;
+  }
+  .goal-select {
+    padding: 6px 10px;
+    border-radius: 10px;
+    border: 2px solid #FF924C;
+    font-weight: 800;
+    background: #FFF9EB;
+    color: var(--dark);
+  }
+
+  /* Grid of 10 Games */
+  .games-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+  }
+  .game-card {
+    background: #FFFFFF;
+    border-radius: 22px;
+    padding: 18px;
+    box-shadow: 0 6px 0 rgba(0,0,0,0.1);
+    border: 4px solid #FF595E;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .game-badge {
+    display: inline-block;
+    padding: 4px 11px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 900;
+    color: #fff;
+    margin-bottom: 6px;
+    width: fit-content;
+  }
+  .game-emoji { font-size: 2.5rem; margin: 4px 0; }
+  .game-card h3 { margin: 4px 0 6px; font-size: 1.15rem; color: var(--dark); }
+  .game-card p { margin: 0 0 12px; font-size: 0.9rem; color: #475569; line-height: 1.38; }
+  .game-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: auto;
+  }
+  .stars-earned { font-weight: 900; color: #D97706; font-size: 0.92rem; }
+
+  /* Active Game Arena */
+  .arena {
+    display: none;
+    background: #FFFFFF;
+    border-radius: 24px;
+    padding: 20px;
+    box-shadow: 0 8px 22px rgba(0,0,0,0.12);
+    border: 4px solid #FFCA3A;
+  }
+  .arena.active { display: block; }
+  .arena-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 3px dashed #FFE0B2;
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+  }
+  .arena-title { margin: 0; font-size: 1.25rem; color: #FF595E; }
+  .q-counter {
+    background: #E0F2FE;
+    color: #0369A1;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 0.9rem;
+  }
+
+  .prompt-box {
+    background: #FFFBEB;
+    border: 3px solid #FDE68A;
+    border-radius: 18px;
+    padding: 16px;
+    text-align: center;
+    margin-bottom: 16px;
+  }
+  .big-visual { font-size: 3.4rem; margin: 6px 0; line-height: 1.2; }
+  .candles-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    margin: 10px 0;
+    font-size: 2rem;
+  }
+  .prompt-text { font-size: 1.25rem; font-weight: 800; color: var(--dark); margin: 6px 0; }
+  .speak-btn {
+    background: #1982C4;
+    color: #fff;
+    border: none;
+    border-radius: 999px;
+    padding: 7px 16px;
+    font-size: 0.95rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 3px 0 #0F5887;
+    margin-top: 6px;
+  }
+
+  .options-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+  }
+  .opt-btn {
+    background: #F8FAFC;
+    border: 3px solid #CBD5E1;
+    border-radius: 16px;
+    padding: 14px;
+    font-size: 1.12rem;
+    font-weight: 800;
+    color: var(--dark);
+    cursor: pointer;
+    box-shadow: 0 4px 0 #CBD5E1;
+  }
+  .opt-btn.correct { background: #DCFCE7 !important; border-color: #22C55E !important; color: #15803D !important; }
+  .opt-btn.wrong { background: #FEE2E2 !important; border-color: #EF4444 !important; color: #B91C1C !important; }
+
+  .slots-area, .bank-area {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    min-height: 54px;
+    padding: 10px;
+    border-radius: 14px;
+    margin: 10px 0;
+  }
+  .slots-area { background: #F1F5F9; border: 3px dashed #94A3B8; }
+  .bank-area { background: #FFF7ED; border: 2px solid #FED7AA; }
+  .tile-btn {
+    background: #FFCA3A;
+    color: #3D2800;
+    border: none;
+    border-radius: 11px;
+    padding: 9px 14px;
+    font-size: 1.15rem;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 3px 0 #D99B00;
+  }
+  .tile-btn.in-slot { background: #8AC926; color: #fff; box-shadow: 0 3px 0 #5C8D12; }
+
+  .memory-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+  .mem-card {
+    height: 95px;
+    background: linear-gradient(135deg, #FF595E, #FF924C);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 6px;
+    font-size: 1.05rem;
+    font-weight: 900;
+    color: #fff;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #C42B30;
+    user-select: none;
+  }
+  .mem-card.flipped, .mem-card.matched {
+    background: #FFFBEB;
+    color: var(--dark);
+    border: 3px solid #8AC926;
+    box-shadow: 0 4px 0 #8AC926;
+  }
+  .mem-card.matched { opacity: 0.72; }
+
+  .feedback-banner {
+    margin-top: 14px;
+    padding: 12px;
+    border-radius: 14px;
+    font-size: 1.05rem;
+    font-weight: 800;
+    text-align: center;
+    display: none;
+  }
+
+  /* Inline Panels instead of fixed modals for iOS preview compatibility */
+  .panel-box {
+    display: none;
+    background: #FFF;
+    border-radius: 22px;
+    padding: 20px;
+    border: 4px solid #1982C4;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+  }
+  .panel-box.open { display: block; }
+  .cheat-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0 18px;
+    font-size: 0.92rem;
+  }
+  .cheat-table th, .cheat-table td {
+    border: 2px solid #E2E8F0;
+    padding: 8px 10px;
+    text-align: left;
+  }
+  .cheat-table th { background: #FEF3C7; color: #92400E; }
+
+  .cert-paper {
+    background: radial-gradient(circle at top, #FFFDF5, #FEF3C7);
+    border: 8px double #F59E0B;
+    border-radius: 20px;
+    padding: 24px 16px;
+    text-align: center;
+  }
+  .cert-paper h2 { color: #D97706; font-size: 1.6rem; margin: 6px 0; }
+  .cert-name-input {
+    font-size: 1.35rem;
+    font-weight: 900;
+    text-align: center;
+    border: none;
+    border-bottom: 3px dashed #1982C4;
+    background: transparent;
+    color: #1982C4;
+    padding: 4px 10px;
+    margin: 10px 0;
+    width: 85%;
+    max-width: 340px;
+  }
+  @media print {
+    header, .progress-bar-wrap, #menuScreen, #gameArena, #cheatPanel, .no-print { display: none !important; }
+    body { background: #fff; }
+    #certPanel { display: block !important; border: none; box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <h1>🌈 Spotlight 2 • Module 2: Now I Know!</h1>
+      <p>Учебник стр. 60–61 • 10 ярких музыкальных игр</p>
+    </div>
+    <div class="controls">
+      <div class="star-pill">⭐ <span id="totalStars">0</span> / <span id="goalLabel">200</span></div>
+      <button class="btn btn-music" id="musicBtn" onclick="toggleMusic()">🎵 Музыка: ВКЛ</button>
+      <button class="btn btn-cheat" onclick="togglePanel('cheatPanel')">📖 Шпаргалка</button>
+      <button class="btn btn-cert" onclick="togglePanel('certPanel')">🏆 Сертификат</button>
+      <button class="btn btn-home" onclick="goHome()">🏠 Меню игр</button>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <div class="progress-bar-wrap">
+    <div>
+      <strong>Цель сертификата:</strong>
+      <select class="goal-select" id="goalSelect" onchange="changeGoal()">
+        <option value="200">200 звёзд ⭐</option>
+        <option value="300">300 звёзд 🌟</option>
+      </select>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <div id="progressText" style="font-weight:800; color:#1982C4;">0% выполнено</div>
+  </div>
+
+  <!-- CHEAT SHEET PANEL -->
+  <div id="cheatPanel" class="panel-box">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <h2 style="color:#1982C4; margin:0;">📖 Шпаргалка (Стр. 60–61)</h2>
+      <button class="btn btn-primary" onclick="goHome()">✕ Закрыть</button>
+    </div>
+    <p>Нажми <strong>🔊</strong>, чтобы услышать произношение:</p>
+    <table class="cheat-table">
+      <tr><th>Слово</th><th>Как читать</th><th>Перевод</th><th>Звук</th></tr>
+      <tr><td><strong>pizza</strong></td><td>[ˈpiːtsə] пи́ца</td><td>пицца 🍕</td><td><button class="speak-btn" onclick="speak('pizza')">🔊</button></td></tr>
+      <tr><td><strong>egg / eggs</strong></td><td>[eɡ] эг / эгз</td><td>яйцо / яйца 🥚</td><td><button class="speak-btn" onclick="speak('egg, eggs')">🔊</button></td></tr>
+      <tr><td><strong>apple / apples</strong></td><td>[ˈæpl] эпл / эплз</td><td>яблоко / яблоки 🍎</td><td><button class="speak-btn" onclick="speak('apple, apples')">🔊</button></td></tr>
+      <tr><td><strong>banana / bananas</strong></td><td>[bəˈnɑːnə] бэна́на</td><td>банан / бананы 🍌</td><td><button class="speak-btn" onclick="speak('banana, bananas')">🔊</button></td></tr>
+      <tr><td><strong>burger / burgers</strong></td><td>[ˈbɜːɡə] бё́гэ</td><td>бургер / бургеры 🍔</td><td><button class="speak-btn" onclick="speak('burger, burgers')">🔊</button></td></tr>
+      <tr><td><strong>chip / chips</strong></td><td>[tʃɪp] чип / чипс</td><td>картошка фри 🍟</td><td><button class="speak-btn" onclick="speak('chip, chips')">🔊</button></td></tr>
+      <tr><td><strong>sandwich / sandwiches</strong></td><td>[ˈsænwɪtʃ] сэ́нвичиз</td><td>бутерброд / -ы 🥪</td><td><button class="speak-btn" onclick="speak('sandwich, sandwiches')">🔊</button></td></tr>
+      <tr><td><strong>ice cream</strong></td><td>[ˌaɪs ˈkriːm] айс крим</td><td>мороженое 🍨</td><td><button class="speak-btn" onclick="speak('ice cream')">🔊</button></td></tr>
+      <tr><td><strong>chocolate</strong></td><td>[ˈtʃɒklət] чо́клэт</td><td>шоколад 🍫</td><td><button class="speak-btn" onclick="speak('chocolate')">🔊</button></td></tr>
+      <tr><td><strong>candles</strong></td><td>[ˈkændlz] кэндлз</td><td>свечи 🕯️</td><td><button class="speak-btn" onclick="speak('candles')">🔊</button></td></tr>
+      <tr><td><strong>party</strong></td><td>[ˈpɑːti] па́ти</td><td>вечеринка 🎉</td><td><button class="speak-btn" onclick="speak('party')">🔊</button></td></tr>
+    </table>
+    <div style="background:#FEF3C7; padding:12px; border-radius:14px; margin-bottom:12px;">
+      <p style="margin:0 0 6px;"><strong>Правило «Один или много»:</strong> один предмет — без окончания (<em>egg, apple, sandwich</em>). Много — добавляем <strong>-s</strong> или <strong>-es</strong> (<em>eggs, apples, sandwiches</em>).</p>
+      <p style="margin:0;"><strong>Числа 1–12:</strong> 1 one, 2 two, 3 three, 4 four, 5 five, 6 six, 7 seven, 8 eight, 9 nine, 10 ten, 11 eleven, 12 twelve.</p>
+    </div>
+    <div style="background:#E0F2FE; padding:12px; border-radius:14px;">
+      <p style="margin:3px 0;">🗣️ <strong>What's your favourite food?</strong> — Какая твоя любимая еда?</p>
+      <p style="margin:3px 0;">😋 <strong>Pizza, yummy!</strong> — Пицца, вкуснятина!</p>
+      <p style="margin:3px 0;">👦 <strong>I like ...</strong> (Я люблю) / <strong>He / She likes ...</strong> (Он / Она любит)</p>
+    </div>
+  </div>
+
+  <!-- CERTIFICATE PANEL -->
+  <div id="certPanel" class="panel-box">
+    <div class="no-print" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+      <h2 style="color:#15803D; margin:0;">🏆 Твой Сертификат</h2>
+      <button class="btn btn-primary" onclick="goHome()">✕ Закрыть</button>
+    </div>
+    <div class="cert-paper">
+      <div style="font-size:2.6rem;">🏆🌟🎉</div>
+      <h2>СЕРТИФИКАТ ЗНАТОКА АНГЛИЙСКОГО</h2>
+      <p style="font-size:1rem; color:#78350F;">Spotlight 2 • Module 2 «Now I Know!» (стр. 60–61)</p>
+      <p style="margin-top:12px;">Настоящим сертификатом награждается</p>
+      <input type="text" id="studentName" class="cert-name-input" placeholder="Впиши имя ученика..." />
+      <p id="certStatusMsg" style="font-size:1.05rem; font-weight:800; color:#15803D; margin:12px 0;"></p>
+      <div style="display:flex; justify-content:space-around; margin-top:18px; font-weight:800; color:#92400E;">
+        <div>Звёзд: <span id="certStarsCount">0</span> ⭐</div>
+        <div>Дата: <span id="certDate"></span></div>
+      </div>
+    </div>
+    <div class="no-print" style="text-align:center; margin-top:14px;">
+      <button class="btn btn-primary" onclick="window.print()">🖨️ Распечатать / Сохранить PDF</button>
+    </div>
+  </div>
+
+  <!-- MENU OF 10 GAMES (Rendered directly in HTML so it shows immediately even in restricted previewers) -->
+  <div id="menuScreen" class="games-grid">
+    <div class="game-card" style="border-color:#FF595E">
+      <div><span class="game-badge" style="background:#FF595E">Упр. 1 • Диалог</span><div class="game-emoji">🍕😋</div><h3>1. Любимая еда (Favourite Food)</h3><p>Ответь на вопрос «What's your favourite food?» и подбери вкусный ответ!</p></div>
+      <div class="game-footer"><span class="stars-earned" id="gs0">⭐ Звёзд: 0</span><button class="btn btn-primary" style="background:#FF595E" onclick="startGame(0)">Играть ▶</button></div>
+    </div>
+    <div class="game-card" style="border-color:#FF924C">
+      <div><span class="game-badge" style="background:#FF924C">Упр. 1 • Грамматика</span><div class="game-emoji">👦👧</div><h3>2. I like / He likes / She likes</h3><p>Тренируем рассказ о себе и друге по образцу со страницы 60.</p></div>
+      <div class="game-footer"><span class="stars-earned" id="gs1">⭐ Звёзд: 0</span><button class="btn btn-primary" style="background:#FF924C" onclick="startGame(1)">Играть ▶</button></div>
+    </div>
+    <div class="game-card" style="border-color:#FFCA3A">
+      <div><span class="game-badge" style="background:#FFCA3A; color:#3D2800">Упр. 2 • Счёт свечей</span><div class="game-emoji">🕯️🎂</div><h3>3. Сосчитай свечи (Упр. 2)</h3><p>Точно как в учебнике на стр. 60: сосчитай свечи и выбери число!</p></div>
+      <div class="game-footer"><span class="stars-earned" id="gs2">⭐ Звёзд: 0</span><button class="btn btn-primary" style="background:#EAB308" onclick="startGame(2)">Играть ▶</button></div>
+    </div>
+    <div class="game-card" style="border-color:#8AC926">
+      <div><span class="game-badge" style="background:#8AC926">Упр. 2 • Супер-счёт</span><div class="game-emoji">🔢✨</div><h3>4. Числа 1–12 на слух</h3><p>Послушай английское число и выбери правильную цифру!</p></div>
+      <div class="game-footer"><span class="stars-earned" id="gs3">⭐ Звёзд: 0</span><button class="btn btn-primary" style="background:#8AC926" onclick="startGame(3)">Играть ▶</button></div>
+    </div>
+    <div class="game-card" style="border-color:#1982C4">
+      <div><span class="game-badge" style="background:#1982C4">Упр. 3 • Один или много</span><div class="game-emoji">🥚🍎</div><h3>5. Один или много? (Упр. 3)</h3><p>Задания точь-в-точь как в Упр. 3 на стр. 61: выбери правильное слово!</p></div>
+      <div class="game-footer"><span class="stars-earned" id="gs4">⭐ Звёзд: 0</span><button class="btn btn-primary" style="background:#1982C4" onclick="startGame(4)">Играть ▶</button></div>
+    </div>
+    <div class="game-card" style="border-color:#6A4C93">
+      <div><span class="game-badge" style="background:#6A4C93">Упр. 4 • Пазлы-картинки</span><div class="game-emoji">🧩🍫</div><h3>6. Пазлы со стр. 61 (Упр. 4)</h3><p>Прочитай слово из Упражнения 4 и найди нужный кусочек пазла!</p></div>
+      <div class="game-footer"><span class="stars-earned" id="gs5">⭐ Звёзд: 0</span><button class="btn btn-primary" style="background:#6A4C93" onclick="startGame(5)">Играть ▶</button></div>
+    </div>
+    <div class="game-card" style="border-color:#E63946">
+      <div><span class="game-badge" style="background:#E63946">Словарь • Аудирование</span><div class="game-emoji">🎧🍨</div><h3>7. Угадай слово на слух</h3><p>Послушай диктора и нажми на подходящую вкусную картинку!</p></div>
+      <div class="game-footer"><span class="stars-earned" id="gs6">⭐ Звёзд: 0</span><button class="btn btn-primary" style="background:#E63946" onclick="startGame(6)">Играть ▶</button></div>
+    </div>
+    <div class="game-card" style="border-color:#2A9D8F">
+      <div><span class="game-badge" style="background:#2A9D8F">Правописание • Буквы</span><div class="game-emoji">🔤✍️</div><h3>8. Собери слово из букв</h3><p>Нажимай на яркие буквы по порядку, чтобы написать слово без ошибок!</p></div>
+      <div class="game-footer"><span class="stars-earned" id="gs7">⭐ Звёзд: 0</span><button class="btn btn-primary" style="background:#2A9D8F" onclick="startGame(7)">Играть ▶</button></div>
+    </div>
+    <div class="game-card" style="border-color:#F4A261">
+      <div><span class="game-badge" style="background:#F4A261">Речь • Конструктор</span><div class="game-emoji">💬🧱</div><h3>9. Собери предложение</h3><p>Расставь слова по местам, чтобы получилась фраза из учебника!</p></div>
+      <div class="game-footer"><span class="stars-earned" id="gs8">⭐ Звёзд: 0</span><button class="btn btn-primary" style="background:#F4A261" onclick="startGame(8)">Играть ▶</button></div>
+    </div>
+    <div class="game-card" style="border-color:#8338EC">
+      <div><span class="game-badge" style="background:#8338EC">Память • Мемори</span><div class="game-emoji">🃏🧠</div><h3>10. Найди пару (Мемори)</h3><p>Переворачивай карточки и соединяй английское слово с переводом!</p></div>
+      <div class="game-footer"><span class="stars-earned" id="gs9">⭐ Звёзд: 0</span><button class="btn btn-primary" style="background:#8338EC" onclick="startGame(9)">Играть ▶</button></div>
+    </div>
+  </div>
+
+  <!-- ACTIVE GAME ARENA -->
+  <div id="gameArena" class="arena">
+    <div class="arena-top">
+      <h2 class="arena-title" id="arenaTitle">Игра</h2>
+      <span class="q-counter" id="qCounter">Задание 1 / 5</span>
+      <button class="btn btn-home" onclick="goHome()">⬅ К списку игр</button>
+    </div>
+    <div id="arenaBody"></div>
+    <div id="feedbackBanner" class="feedback-banner"></div>
+  </div>
+</div>
+
+<script>
+// ==================== AUDIO & SPEECH ====================
+var audioCtx = null;
+var musicOn = true;
+var musicTimer = null;
+var noteIndex = 0;
+var melody = [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880.00, 698.46, 523.25, 659.25, 783.99, 1046.50, 783.99, 659.25, 587.33, 523.25];
+
+function initAudio() {
+  try {
+    if (!audioCtx) {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) audioCtx = new AC();
+    }
+    if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+  } catch (e) {}
+}
+
+function playTone(freq, duration, type, vol) {
+  if (!audioCtx) return;
+  try {
+    var osc = audioCtx.createOscillator();
+    var gain = audioCtx.createGain();
+    osc.type = type || 'triangle';
+    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+    gain.gain.setValueAtTime(vol || 0.06, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + (duration || 0.22));
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + (duration || 0.22));
+  } catch (e) {}
+}
+
+function startMusicLoop() {
+  if (musicTimer) clearInterval(musicTimer);
+  musicTimer = setInterval(function() {
+    if (!musicOn) return;
+    initAudio();
+    playTone(melody[noteIndex % melody.length], 0.28, 'sine', 0.035);
+    noteIndex++;
+  }, 420);
+}
+
+function toggleMusic() {
+  initAudio();
+  musicOn = !musicOn;
+  document.getElementById('musicBtn').textContent = musicOn ? '🎵 Музыка: ВКЛ' : '🔇 Музыка: ВЫКЛ';
+}
+
+function playSfx(good) {
+  initAudio();
+  if (good) {
+    playTone(523.25, 0.14, 'triangle', 0.12);
+    setTimeout(function() { playTone(659.25, 0.14, 'triangle', 0.12); }, 110);
+    setTimeout(function() { playTone(783.99, 0.25, 'triangle', 0.14); }, 220);
+  } else {
+    playTone(240, 0.22, 'sawtooth', 0.08);
+    setTimeout(function() { playTone(190, 0.28, 'sawtooth', 0.08); }, 160);
+  }
+}
+
+function speak(text) {
+  try {
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = 'en-US';
+      u.rate = 0.88;
+      window.speechSynthesis.speak(u);
+    }
+  } catch (e) {}
+}
+
+document.body.addEventListener('click', function() {
+  if (!audioCtx) {
+    initAudio();
+    startMusicLoop();
+  }
+}, { once: true });
+
+// ==================== STATE & PROGRESS ====================
+var totalStars = 0;
+var targetStars = 200;
+var gameStars = [0,0,0,0,0,0,0,0,0,0];
+
+function addStars(gameIdx, amount) {
+  totalStars += amount;
+  gameStars[gameIdx] += amount;
+  updateHud();
+}
+
+function changeGoal() {
+  targetStars = parseInt(document.getElementById('goalSelect').value, 10);
+  document.getElementById('goalLabel').textContent = targetStars;
+  updateHud();
+}
+
+function updateHud() {
+  document.getElementById('totalStars').textContent = totalStars;
+  var pct = Math.min(100, Math.round((totalStars / targetStars) * 100));
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressText').textContent = pct + '% выполнено (цель: ' + targetStars + ' ⭐)';
+  for (var i = 0; i < 10; i++) {
+    var el = document.getElementById('gs' + i);
+    if (el) el.textContent = '⭐ Звёзд: ' + gameStars[i];
+  }
+}
+
+function togglePanel(id) {
+  var isOpen = document.getElementById(id).classList.contains('open');
+  document.getElementById('cheatPanel').classList.remove('open');
+  document.getElementById('certPanel').classList.remove('open');
+  if (!isOpen) {
+    if (id === 'certPanel') {
+      document.getElementById('certStarsCount').textContent = totalStars;
+      document.getElementById('certDate').textContent = new Date().toLocaleDateString('ru-RU');
+      document.getElementById('certStatusMsg').textContent = totalStars >= targetStars
+        ? '🎉 Поздравляем! Цель в ' + targetStars + ' звёзд успешно достигнута!'
+        : 'Продолжай играть! До цели осталось ещё ' + (targetStars - totalStars) + ' ⭐.';
+    }
+    document.getElementById(id).classList.add('open');
+    document.getElementById('menuScreen').style.display = 'none';
+    document.getElementById('gameArena').classList.remove('active');
+  } else {
+    goHome();
+  }
+}
+
+function goHome() {
+  document.getElementById('cheatPanel').classList.remove('open');
+  document.getElementById('certPanel').classList.remove('open');
+  document.getElementById('gameArena').classList.remove('active');
+  document.getElementById('menuScreen').style.display = 'grid';
+  updateHud();
+}
+
+// ==================== 10 GAMES DATA ====================
+var GAMES = [
+  {
+    id: 0, title: '1. Любимая еда (Favourite Food)', type: 'choice',
+    questions: [
+      { visual: '🍕', prompt: "What's your favourite food?", speak: "What's your favourite food? Pizza, yummy!", options: ["Pizza, yummy!", "Candles, yummy!", "Two, yummy!"], answer: "Pizza, yummy!" },
+      { visual: '🍨', prompt: "What's your favourite food?", speak: "What's your favourite food? Ice cream, yummy!", options: ["Party, yummy!", "Ice cream, yummy!", "Seven, yummy!"], answer: "Ice cream, yummy!" },
+      { visual: '🍫', prompt: "What's your favourite food?", speak: "What's your favourite food? Chocolate, yummy!", options: ["Chocolate, yummy!", "Twelve, yummy!", "Egg, yummy!"], answer: "Chocolate, yummy!" },
+      { visual: '🍌', prompt: "What's your favourite food?", speak: "What's your favourite food? Bananas, yummy!", options: ["Nine, yummy!", "Bananas, yummy!", "Candles, yummy!"], answer: "Bananas, yummy!" },
+      { visual: '🍔', prompt: "What's your favourite food?", speak: "What's your favourite food? Burgers, yummy!", options: ["Burgers, yummy!", "Six, yummy!", "Four, yummy!"], answer: "Burgers, yummy!" }
+    ]
+  },
+  {
+    id: 1, title: '2. I like / He likes / She likes', type: 'choice',
+    questions: [
+      { visual: '👦🍕', prompt: "Мальчик говорит о себе: I ___ pizza.", speak: "I like pizza.", options: ["like", "likes"], answer: "like" },
+      { visual: '👧🍫', prompt: "Рассказываем про девочку: She ___ chocolate.", speak: "She likes chocolate.", options: ["like", "likes"], answer: "likes" },
+      { visual: '👦🍔', prompt: "Рассказываем про мальчика: He ___ burgers.", speak: "He likes burgers.", options: ["like", "likes"], answer: "likes" },
+      { visual: '🙋‍♂️🍎', prompt: "Ты говоришь о себе: I ___ apples.", speak: "I like apples.", options: ["like", "likes"], answer: "like" },
+      { visual: '👧🍨', prompt: "Рассказываем про сестру: She ___ ice cream.", speak: "She likes ice cream.", options: ["like", "likes"], answer: "likes" }
+    ]
+  },
+  {
+    id: 2, title: '3. Сосчитай свечи (Упр. 2)', type: 'candles',
+    questions: [
+      { count: 2, prompt: "Сосчитай свечи (1):", speak: "two", options: ["one", "two"], answer: "two" },
+      { count: 9, prompt: "Сосчитай свечи (2):", speak: "nine", options: ["seven", "nine"], answer: "nine" },
+      { count: 12, prompt: "Сосчитай свечи (3):", speak: "twelve", options: ["ten", "twelve"], answer: "twelve" },
+      { count: 7, prompt: "Сосчитай свечи (4):", speak: "seven", options: ["six", "seven"], answer: "seven" },
+      { count: 5, prompt: "Сосчитай свечи (5):", speak: "five", options: ["three", "five"], answer: "five" },
+      { count: 6, prompt: "Сосчитай свечи (6):", speak: "six", options: ["four", "six"], answer: "six" }
+    ]
+  },
+  {
+    id: 3, title: '4. Числа 1–12 на слух', type: 'choice',
+    questions: [
+      { visual: '🔊', prompt: "Нажми «Послушать» и найди число:", speak: "twelve", options: ["10", "11", "12"], answer: "12" },
+      { visual: '🔊', prompt: "Нажми «Послушать» и найди число:", speak: "seven", options: ["6", "7", "9"], answer: "7" },
+      { visual: '🔊', prompt: "Нажми «Послушать» и найди число:", speak: "nine", options: ["5", "8", "9"], answer: "9" },
+      { visual: '🔊', prompt: "Нажми «Послушать» и найди число:", speak: "five", options: ["3", "4", "5"], answer: "5" },
+      { visual: '🔊', prompt: "Нажми «Послушать» и найди число:", speak: "six", options: ["6", "7", "10"], answer: "6" }
+    ]
+  },
+  {
+    id: 4, title: '5. Один или много? (Упр. 3)', type: 'choice',
+    questions: [
+      { visual: '🥚', prompt: "1. Одно яйцо:", speak: "egg", options: ["egg", "eggs"], answer: "egg" },
+      { visual: '🍎🍎🍎', prompt: "2. Три яблока:", speak: "apples", options: ["apple", "apples"], answer: "apples" },
+      { visual: '🍌🍌🍌', prompt: "3. Три банана:", speak: "bananas", options: ["banana", "bananas"], answer: "bananas" },
+      { visual: '🍔', prompt: "4. Один бургер:", speak: "burger", options: ["burger", "burgers"], answer: "burger" },
+      { visual: '🍟🍟🍟', prompt: "5. Картофель фри:", speak: "chips", options: ["chip", "chips"], answer: "chips" },
+      { visual: '🥪', prompt: "6. Один бутерброд:", speak: "sandwich", options: ["sandwich", "sandwiches"], answer: "sandwich" }
+    ]
+  },
+  {
+    id: 5, title: '6. Пазлы со стр. 61 (Упр. 4)', type: 'choice',
+    questions: [
+      { visual: '🧩 1', prompt: "candles", speak: "candles", options: ["🕯️ Свечи (e)", "🍕 Пицца (d)", "🍨 Мороженое (a)"], answer: "🕯️ Свечи (e)" },
+      { visual: '🧩 2', prompt: "ice cream", speak: "ice cream", options: ["🍫 Шоколад (f)", "🍨 Мороженое (a)", "🎉 Вечеринка (c)"], answer: "🍨 Мороженое (a)" },
+      { visual: '🧩 3', prompt: "chocolate", speak: "chocolate", options: ["🥪 Бутерброды (b)", "🕯️ Свечи (e)", "🍫 Шоколад (f)"], answer: "🍫 Шоколад (f)" },
+      { visual: '🧩 4', prompt: "pizza", speak: "pizza", options: ["🍕 Пицца (d)", "🍨 Мороженое (a)", "🍫 Шоколад (f)"], answer: "🍕 Пицца (d)" },
+      { visual: '🧩 5', prompt: "sandwiches", speak: "sandwiches", options: ["🎉 Вечеринка (c)", "🥪 Бутерброды (b)", "🕯️ Свечи (e)"], answer: "🥪 Бутерброды (b)" },
+      { visual: '🧩 6', prompt: "party", speak: "party", options: ["🍕 Пицца (d)", "🥪 Бутерброды (b)", "🎉 Вечеринка (c)"], answer: "🎉 Вечеринка (c)" }
+    ]
+  },
+  {
+    id: 6, title: '7. Угадай слово на слух', type: 'choice',
+    questions: [
+      { visual: '🎧', prompt: "Послушай слово:", speak: "sandwiches", options: ["🥪 sandwiches", "🍫 chocolate", "🕯️ candles"], answer: "🥪 sandwiches" },
+      { visual: '🎧', prompt: "Послушай слово:", speak: "chocolate", options: ["🍕 pizza", "🍫 chocolate", "🍌 bananas"], answer: "🍫 chocolate" },
+      { visual: '🎧', prompt: "Послушай слово:", speak: "ice cream", options: ["🥚 egg", "🍨 ice cream", "🍟 chips"], answer: "🍨 ice cream" },
+      { visual: '🎧', prompt: "Послушай слово:", speak: "party", options: ["🎉 party", "🍎 apples", "🍔 burger"], answer: "🎉 party" },
+      { visual: '🎧', prompt: "Послушай слово:", speak: "candles", options: ["🥪 sandwich", "🕯️ candles", "🍕 pizza"], answer: "🕯️ candles" }
+    ]
+  },
+  {
+    id: 7, title: '8. Собери слово из букв', type: 'spelling',
+    questions: [
+      { visual: '🍕', hint: "Пицца", word: "PIZZA" },
+      { visual: '🥚', hint: "Яйцо", word: "EGG" },
+      { visual: '🎉', hint: "Вечеринка", word: "PARTY" },
+      { visual: '🍟', hint: "Картофель фри", word: "CHIPS" },
+      { visual: '🍎', hint: "Яблоко", word: "APPLE" }
+    ]
+  },
+  {
+    id: 8, title: '9. Собери предложение', type: 'sentence',
+    questions: [
+      { visual: '❓🍕', hint: "Какая твоя любимая еда?", words: ["What's", "your", "favourite", "food?"] },
+      { visual: '👧🍫', hint: "Она любит шоколад.", words: ["She", "likes", "chocolate."] },
+      { visual: '👦🍨', hint: "Он любит мороженое.", words: ["He", "likes", "ice", "cream."] },
+      { visual: '🙋‍♂️🍌', hint: "Я люблю бананы.", words: ["I", "like", "bananas."] }
+    ]
+  },
+  {
+    id: 9, title: '10. Найди пару (Мемори)', type: 'memory',
+    pairs: [
+      { id: 1, text: '🍕 pizza' }, { id: 1, text: 'пицца' },
+      { id: 2, text: '🕯️ candles' }, { id: 2, text: 'свечи' },
+      { id: 3, text: '🍨 ice cream' }, { id: 3, text: 'мороженое' },
+      { id: 4, text: '🍫 chocolate' }, { id: 4, text: 'шоколад' },
+      { id: 5, text: '🥪 sandwiches' }, { id: 5, text: 'бутерброды' },
+      { id: 6, text: '🎉 party' }, { id: 6, text: 'вечеринка' }
+    ]
+  }
+];
+
+// ==================== GAME ENGINE ====================
+var currentGame = null;
+var qIdx = 0;
+var builtItems = [];
+var memFlipped = [];
+var memMatched = 0;
+var memLock = false;
+
+function startGame(idx) {
+  initAudio();
+  currentGame = GAMES[idx];
+  qIdx = 0;
+  document.getElementById('cheatPanel').classList.remove('open');
+  document.getElementById('certPanel').classList.remove('open');
+  document.getElementById('menuScreen').style.display = 'none';
+  document.getElementById('gameArena').classList.add('active');
+  document.getElementById('arenaTitle').textContent = currentGame.title;
+  document.getElementById('feedbackBanner').style.display = 'none';
+  renderQuestion();
+}
+
+function showFeedback(good, text) {
+  var fb = document.getElementById('feedbackBanner');
+  fb.style.display = 'block';
+  fb.style.background = good ? '#DCFCE7' : '#FEE2E2';
+  fb.style.color = good ? '#15803D' : '#B91C1C';
+  fb.textContent = text;
+}
+
+function nextStep() {
+  document.getElementById('feedbackBanner').style.display = 'none';
+  qIdx++;
+  var total = currentGame.type === 'memory' ? 1 : currentGame.questions.length;
+  if (qIdx >= total) {
+    showGameComplete();
+  } else {
+    renderQuestion();
+  }
+}
+
+function showGameComplete() {
+  playSfx(true);
+  addStars(currentGame.id, 10);
+  document.getElementById('qCounter').textContent = 'Пройдено! 🎉';
+  document.getElementById('arenaBody').innerHTML =
+    '<div class="prompt-box" style="border-color:#8AC926; background:#F0FDF4;">' +
+      '<div style="font-size:3.5rem;">🌟🏆🌟</div>' +
+      '<h2>Молодец! Игра пройдена!</h2>' +
+      '<p style="font-size:1.1rem;">Бонус <strong>+10 звёзд</strong>! Всего: <strong>' + totalStars + ' ⭐</strong></p>' +
+      '<div style="margin-top:16px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">' +
+        '<button class="btn btn-primary" onclick="startGame(' + currentGame.id + ')">🔄 Ещё раз</button>' +
+        '<button class="btn btn-cert" onclick="togglePanel(\'certPanel\')">🏆 Сертификат</button>' +
+        '<button class="btn btn-home" onclick="goHome()">🏠 Меню игр</button>' +
+      '</div>' +
+    '</div>';
+}
+
+function renderQuestion() {
+  var body = document.getElementById('arenaBody');
+  if (currentGame.type === 'memory') {
+    document.getElementById('qCounter').textContent = 'Найди все 6 пар';
+    memFlipped = [];
+    memMatched = 0;
+    memLock = false;
+    var deck = currentGame.pairs.slice().sort(function() { return Math.random() - 0.5; });
+    body.innerHTML = '<div class="memory-grid" id="memGrid"></div>';
+    var grid = document.getElementById('memGrid');
+    deck.forEach(function(item) {
+      var card = document.createElement('div');
+      card.className = 'mem-card';
+      card.dataset.pairId = item.id;
+      card.dataset.text = item.text;
+      card.textContent = '❓';
+      card.onclick = function() { flipMemCard(card); };
+      grid.appendChild(card);
+    });
+    return;
+  }
+
+  var q = currentGame.questions[qIdx];
+  document.getElementById('qCounter').textContent = 'Задание ' + (qIdx + 1) + ' / ' + currentGame.questions.length;
+
+  if (currentGame.type === 'choice' || currentGame.type === 'candles') {
+    var visualHtml = '<div class="big-visual">' + (q.visual || '') + '</div>';
+    if (currentGame.type === 'candles') {
+      var candlesStr = '';
+      for (var c = 0; c < q.count; c++) candlesStr += '🕯️';
+      visualHtml = '<div class="candles-row">' + candlesStr + '</div>';
+    }
+    body.innerHTML =
+      '<div class="prompt-box">' +
+        visualHtml +
+        '<div class="prompt-text">' + q.prompt + '</div>' +
+        '<button class="speak-btn" id="spkBtn">🔊 Послушать</button>' +
+      '</div>' +
+      '<div class="options-grid" id="optsGrid"></div>';
+    document.getElementById('spkBtn').onclick = function() { speak(q.speak); };
+    speak(q.speak);
+    var optsGrid = document.getElementById('optsGrid');
+    q.options.forEach(function(opt) {
+      var btn = document.createElement('button');
+      btn.className = 'opt-btn';
+      btn.textContent = opt;
+      btn.onclick = function() {
+        if (opt === q.answer) {
+          btn.classList.add('correct');
+          playSfx(true);
+          addStars(currentGame.id, 5);
+          showFeedback(true, '✨ Верно! +5 звёзд ⭐');
+          setTimeout(nextStep, 900);
+        } else {
+          btn.classList.add('wrong');
+          playSfx(false);
+          showFeedback(false, '🙈 Попробуй ещё раз!');
+        }
+      };
+      optsGrid.appendChild(btn);
+    });
+  } else if (currentGame.type === 'spelling') {
+    builtItems = [];
+    var letters = q.word.split('').sort(function() { return Math.random() - 0.5; });
+    speak(q.word.toLowerCase());
+    body.innerHTML =
+      '<div class="prompt-box">' +
+        '<div class="big-visual">' + q.visual + '</div>' +
+        '<div class="prompt-text">Подсказка: ' + q.hint + '</div>' +
+        '<button class="speak-btn" id="spkBtn">🔊 Послушать слово</button>' +
+      '</div>' +
+      '<div class="slots-area" id="slotsArea"></div>' +
+      '<div class="bank-area" id="bankArea"></div>' +
+      '<div style="text-align:center; margin-top:10px;">' +
+        '<button class="btn btn-home" onclick="renderQuestion()">🔄 Сбросить буквы</button>' +
+      '</div>';
+    document.getElementById('spkBtn').onclick = function() { speak(q.word.toLowerCase()); };
+    var slots = document.getElementById('slotsArea');
+    var bank = document.getElementById('bankArea');
+    letters.forEach(function(ch) {
+      var b = document.createElement('button');
+      b.className = 'tile-btn';
+      b.textContent = ch;
+      b.onclick = function() {
+        b.style.visibility = 'hidden';
+        builtItems.push(ch);
+        var sBtn = document.createElement('span');
+        sBtn.className = 'tile-btn in-slot';
+        sBtn.textContent = ch;
+        slots.appendChild(sBtn);
+        if (builtItems.length === q.word.length) {
+          var res = builtItems.join('');
+          if (res === q.word) {
+            playSfx(true);
+            speak(q.word.toLowerCase());
+            addStars(currentGame.id, 6);
+            showFeedback(true, '🎉 Отлично! Слово ' + q.word + ' собрано! +6 звёзд ⭐');
+            setTimeout(nextStep, 1050);
+          } else {
+            playSfx(false);
+            showFeedback(false, '❌ Буквы перепутались! Нажми «Сбросить буквы».');
+          }
+        }
+      };
+      bank.appendChild(b);
+    });
+  } else if (currentGame.type === 'sentence') {
+    builtItems = [];
+    var shuffled = q.words.slice().sort(function() { return Math.random() - 0.5; });
+    var fullText = q.words.join(' ');
+    speak(fullText);
+    body.innerHTML =
+      '<div class="prompt-box">' +
+        '<div class="big-visual">' + q.visual + '</div>' +
+        '<div class="prompt-text">Перевод: «' + q.hint + '»</div>' +
+        '<button class="speak-btn" id="spkBtn">🔊 Послушать фразу</button>' +
+      '</div>' +
+      '<div class="slots-area" id="slotsArea"></div>' +
+      '<div class="bank-area" id="bankArea"></div>' +
+      '<div style="text-align:center; margin-top:10px;">' +
+        '<button class="btn btn-home" onclick="renderQuestion()">🔄 Сбросить слова</button>' +
+      '</div>';
+    document.getElementById('spkBtn').onclick = function() { speak(fullText); };
+    var slots = document.getElementById('slotsArea');
+    var bank = document.getElementById('bankArea');
+    shuffled.forEach(function(w) {
+      var b = document.createElement('button');
+      b.className = 'tile-btn';
+      b.textContent = w;
+      b.onclick = function() {
+        b.style.visibility = 'hidden';
+        builtItems.push(w);
+        var sBtn = document.createElement('span');
+        sBtn.className = 'tile-btn in-slot';
+        sBtn.textContent = w;
+        slots.appendChild(sBtn);
+        if (builtItems.length === q.words.length) {
+          if (builtItems.join(' ') === fullText) {
+            playSfx(true);
+            speak(fullText);
+            addStars(currentGame.id, 7);
+            showFeedback(true, '🌟 Супер! «' + fullText + '» +7 звёзд ⭐');
+            setTimeout(nextStep, 1050);
+          } else {
+            playSfx(false);
+            showFeedback(false, '🙈 Неверный порядок слов! Попробуй заново.');
+          }
+        }
+      };
+      bank.appendChild(b);
+    });
+  }
+}
+
+function flipMemCard(card) {
+  if (memLock || card.classList.contains('flipped') || card.classList.contains('matched')) return;
+  card.classList.add('flipped');
+  card.textContent = card.dataset.text;
+  var engPart = card.dataset.text.replace(/^[^\w]+/, '').trim();
+  if (/^[a-zA-Z\s]+$/.test(engPart)) speak(engPart);
+  memFlipped.push(card);
+
+  if (memFlipped.length === 2) {
+    memLock = true;
+    var c1 = memFlipped[0];
+    var c2 = memFlipped[1];
+    if (c1.dataset.pairId === c2.dataset.pairId) {
+      playSfx(true);
+      c1.classList.add('matched');
+      c2.classList.add('matched');
+      addStars(currentGame.id, 5);
+      memMatched++;
+      memFlipped = [];
+      memLock = false;
+      if (memMatched === 6) {
+        setTimeout(nextStep, 700);
+      }
+    } else {
+      playSfx(false);
+      setTimeout(function() {
+        c1.classList.remove('flipped');
+        c2.classList.remove('flipped');
+        c1.textContent = '❓';
+        c2.textContent = '❓';
+        memFlipped = [];
+        memLock = false;
+      }, 850);
+    }
+  }
+}
+</script>
+</body>
+</html>
